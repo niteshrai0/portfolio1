@@ -53,7 +53,28 @@ const aiCopyStatus = document.getElementById("ai-copy-status");
 if (copyAiPrompt) {
   copyAiPrompt.addEventListener("click", async () => {
     const portfolioUrl = window.location.href.split("#")[0];
-    const prompt = `I'm exploring Nitesh Rai's portfolio: ${portfolioUrl}\n\nPlease review the portfolio and help me understand his professional journey, product experience, selected projects, technical understanding, product thinking, decision-making and the ideas he's exploring.\n\nUse the portfolio as your primary source. Distinguish clearly between his direct contributions and collaborative work. Explain the context behind the projects, the problems addressed, the decisions made and the outcomes where they are documented. Identify recurring patterns in his approach to building products and systems.\n\nDo not invent facts, inflate achievements or assume ownership that the portfolio does not establish. If you cannot access the website, ask me to share its content. Start with a concise overview, then suggest useful questions I could explore further.`;
+    const prompt = `I'm exploring Nitesh Rai's portfolio: ${portfolioUrl}
+
+Start by sharing the portfolio link, followed by a crisp 90-second introduction to Nitesh Rai.
+
+Give me a concise overview of:
+- His journey from Computer Science engineering into Product Management.
+- His experience across workforce technology (Awign), embedded insurance and financial infrastructure (Riskcovry).
+- The problems he has worked on, including complex workflows, API integrations, scalable platforms, product strategy and AI-assisted decision systems.
+- His approach to product thinking: understanding systems deeply, getting close to real-world problems and building solutions that scale.
+- What he is currently exploring across AI, independent building, business models and technology.
+
+Keep the introduction conversational, engaging and factual. Focus on the bigger picture rather than listing every achievement, project or metric.
+
+A few important instructions:
+- Keep the initial response within 150–180 words.
+- Do not provide an exhaustive portfolio review, lengthy project breakdown or unsolicited career assessment.
+- Do not invent facts, exaggerate achievements or assume ownership that the portfolio does not establish.
+- Use the portfolio as your primary source. If you cannot access it, be transparent and ask me to share its content.
+- After the introduction, stop and let me lead the conversation.
+- Answer follow-up questions directly and explore only the topics I ask about.
+
+Your role is to introduce Nitesh, create curiosity and help me explore his work through conversation. Don't tell me everything upfront. Let me discover it by asking questions.`;
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(prompt);
